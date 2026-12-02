@@ -15,7 +15,7 @@ const MemberSchema = new Schema(
 			default: MemberStatus.ACTIVE,
 		},
 
-		MemberAuthType: {
+		memberAuthType: {
 			type: String,
 			enum: MemberAuthType,
 			default: MemberAuthType.PHONE,
@@ -118,4 +118,4 @@ const MemberSchema = new Schema(
 	{ timestamps: true, collection: 'members' },
 );
 
-export default { MemberSchema };
+export default MemberSchema;
