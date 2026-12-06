@@ -15,11 +15,11 @@ export class MemberService {
 
 		try {
 			const result = await this.memberModel.create(input);
-			//TODO: Authentication Token
+			//TODO: Authentication via Token
 			return result;
 		} catch (err) {
-			console.log('error, Service.model', err);
-			throw new BadRequestException(err);
+			console.log('error, Service.model', err instanceof Error ? err.message : err);
+			throw new BadRequestException(Message.USED_MEMBER_NICK_OR_PHONE);
 		}
 	}
 
