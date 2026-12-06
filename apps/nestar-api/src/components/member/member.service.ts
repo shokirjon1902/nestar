@@ -37,7 +37,7 @@ export class MemberService {
 		}
 
 		//TODO: Compare Passwords
-		console.log('respons:', response);
+		// console.log('respons:', response);
 		const isMatch = memberPassword === response.memberPassword;
 		if (!isMatch) {
 			throw new InternalServerErrorException(Message.WRONG_PASSWORD);
