@@ -11,6 +11,7 @@ import * as mongoose from 'mongoose';
 import { WithoutGuard } from '../auth/guards/without.guard (1)';
 import { shapeIntoMongoObjectId } from '../../libs/config';
 import type { ObjectId } from 'mongoose';
+import { PropertyUpdate } from '../../libs/dto/property/property.update';
 
 @Resolver()
 export class PropertyResolver {
@@ -30,9 +31,24 @@ export class PropertyResolver {
 
 	@UseGuards(WithoutGuard)
 	@Query((returns) => Property)
-	public async getProperty(@Args('propertyId') input: string, @AuthMember('id') memberId: ObjectId): Promise<Property> {
+	public async getProperty(
+		@Args('propertyId') input: string,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Property> {
 		console.log('Query: getProperty ');
 		const propertyId = shapeIntoMongoObjectId(input);
 		return await this.propertyService.getProperty(memberId, propertyId);
+	}
+
+	@Roles(MemberType.AGENT)
+	@UseGuards(RolesGuard)
+	@Mutation((returns) => Property)
+	public async updateProperty(
+		@Args('input') input: PropertyUpdate,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Property> {
+		console.log('Mutation: updateProperty');
+		input._id = shapeIntoMongoObjectId(input._id);
+		return await this.propertyService.updateProperty(memberId, input);
 	}
 }

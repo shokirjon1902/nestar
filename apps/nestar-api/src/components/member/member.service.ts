@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable, InternalServerErrorException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, ObjectId } from 'mongoose';
+import { Model, ObjectId, Schema } from 'mongoose';
 import { Member, Members } from '../../libs/dto/member/member';
 import { AgentsInquiry, LoginInput, MemberInput, MembersInquiry } from '../../libs/dto/member/member.input';
 import { MemberStatus, MemberType } from '../../libs/enums/member.enum';
@@ -13,6 +13,9 @@ import { ViewGroup } from '../../libs/enums/view.enum';
 
 @Injectable()
 export class MemberService {
+	memberStatsEditor(arg0: { _id: Schema.Types.ObjectId; targetKey: string; modifier: number }) {
+		throw new Error('Method not implemented.');
+	}
 	constructor(
 		@InjectModel('Member') private readonly memberModel: Model<Member>,
 		private authService: AuthService,
@@ -158,9 +161,9 @@ export class MemberService {
 		return result;
 	}
 
-	public async memberStatusEditor(input: StatisticModifier): Promise<Member> {
+	public async memberStatusEditor(input: StatisticModifier): Promise<Member | null> {
 		const { _id, targetKey, modifier } = input;
-		const result = await this.memberModel
+		return await this.memberModel
 			.findOneAndUpdate(
 				_id,
 				{
@@ -169,7 +172,5 @@ export class MemberService {
 				{ new: true },
 			)
 			.exec();
-		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
-		return result;
 	}
 }

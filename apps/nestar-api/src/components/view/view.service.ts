@@ -7,9 +7,10 @@ import { T } from '../../libs/types/common';
 
 @Injectable()
 export class ViewService {
-	constructor(@InjectModel('View') private readonly viewModel: Model<View>) {}
+	constructor(@InjectModel('View') private readonly viewModel: Model<View | null>) {}
 
 	public async recordView(input: ViewInput): Promise<View | null> {
+		console.log('RECORD VIEW CALLED:', input);
 		const viewExist = await this.checkViewExistance(input);
 		if (!viewExist) {
 			console.log('-- New view insert');
