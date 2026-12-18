@@ -6,6 +6,7 @@ import BoardArticleSchema from '../../schemas/BoardArticle.model';
 import { AuthModule } from '../auth/auth.module';
 import { MemberModule } from '../member/member.module';
 import { ViewModule } from '../view/view.module';
+import { WithoutGuard } from '../auth/guards/without.guard (1)';
 
 @Module({
 	imports: [
@@ -19,7 +20,7 @@ import { ViewModule } from '../view/view.module';
 		MemberModule,
 		ViewModule,
 	],
-	providers: [BoardArticleResolver, BoardArticleService],
+	providers: [BoardArticleResolver, BoardArticleService, WithoutGuard],
 	exports: [BoardArticleService],
 })
 export class BoardArticleModule {}

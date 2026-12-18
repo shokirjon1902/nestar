@@ -13,9 +13,6 @@ import { ViewGroup } from '../../libs/enums/view.enum';
 
 @Injectable()
 export class MemberService {
-	memberStatsEditor(arg0: { _id: Schema.Types.ObjectId; targetKey: string; modifier: number }) {
-		throw new Error('Method not implemented.');
-	}
 	constructor(
 		@InjectModel('Member') private readonly memberModel: Model<Member>,
 		private authService: AuthService,
@@ -161,10 +158,11 @@ export class MemberService {
 		return result;
 	}
 
-	public async memberStatusEditor(input: StatisticModifier): Promise<Member | null> {
+	public async memberStatsEditor(input: StatisticModifier): Promise<Member> {
+		console.log('executed member stats');
 		const { _id, targetKey, modifier } = input;
-		return await this.memberModel
-			.findOneAndUpdate(
+		const result: Member | null = await this.memberModel
+			.findByIdAndUpdate(
 				_id,
 				{
 					$inc: { [targetKey]: modifier },
@@ -172,5 +170,8 @@ export class MemberService {
 				{ new: true },
 			)
 			.exec();
+
+		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
+		return result;
 	}
 }
