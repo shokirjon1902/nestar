@@ -7,6 +7,7 @@ import { AuthModule } from '../auth/auth.module';
 import { MemberModule } from '../member/member.module';
 import { ViewModule } from '../view/view.module';
 import { WithoutGuard } from '../auth/guards/without.guard (1)';
+import { LikeModule } from '../like/like.module';
 
 @Module({
 	imports: [
@@ -19,6 +20,7 @@ import { WithoutGuard } from '../auth/guards/without.guard (1)';
 		AuthModule,
 		MemberModule,
 		ViewModule,
+		LikeModule,
 	],
 	providers: [BoardArticleResolver, BoardArticleService, WithoutGuard],
 	exports: [BoardArticleService],
