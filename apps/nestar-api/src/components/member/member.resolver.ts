@@ -85,7 +85,7 @@ export class MemberResolver {
 		@Args('memberId') input: string,
 		@AuthMember('_id') memberId: mongoose.ObjectId,
 	): Promise<Member> {
-		console.log('Mutation likeTargetmember');
+		console.log('Mutation likeTargetMember');
 		const likeRefId = shapeIntoMongoObjectId(input);
 		return await this.memberService.likeTargetMember(memberId, likeRefId);
 	}
