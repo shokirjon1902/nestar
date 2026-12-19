@@ -129,7 +129,7 @@ export class MemberService {
 		return result[0];
 	}
 
-	public async likeTargetmember(memberId: ObjectId, likeRefId: ObjectId): Promise<Member> {
+	public async likeTargetMember(memberId: ObjectId, likeRefId: ObjectId): Promise<Member> {
 		const target = await this.memberModel.findOne({ _id: likeRefId, memberStatus: MemberStatus.ACTIVE }).exec();
 		if (!target) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 
@@ -139,7 +139,6 @@ export class MemberService {
 			likeGroup: LikeGroup.MEMBER,
 		};
 
-		//LIKE TOGGLE via Like module
 		const modifier: number = await this.likeService.toggleLike(input);
 		const result = await this.memberStatsEditor({ _id: likeRefId, targetKey: 'memberLikes', modifier: modifier });
 
