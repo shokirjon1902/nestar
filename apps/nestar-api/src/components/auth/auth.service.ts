@@ -18,15 +18,15 @@ export class AuthService {
 	public async comparePasswords(password: string, hashedPassword: string): Promise<boolean> {
 		return await bcrypt.compare(password, hashedPassword);
 	}
-
 	public async createToken(member: Member): Promise<string> {
 		const payload: T = {};
+		const source = ((member as any)._doc ?? member) as Record<string, any>;
 
-		const memberData = member as any;
-
-		Object.keys(memberData['_doc'] ? memberData['_doc'] : memberData).map((ele) => {
-			payload[`${ele}`] = memberData[`${ele}`];
+		Object.keys(source).forEach((ele) => {
+			payload[ele] = source[ele];
 		});
+		delete payload.memberPassword;
+		console.log('payload:', payload);
 
 		return await this.jwtService.signAsync(payload);
 	}
